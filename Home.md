@@ -1,5 +1,10 @@
 Welcome to the linux-notes wiki!
 
+# Recording screen using ffmpeg
+```
+ffmpeg -video_size 1600x900 -framerate 25 -f x11grab -i :0.0 -f pulse -ac 2 -i default -af "volume=10dB" -vf "scale=1280x720" output1.mp4
+```
+
 # Adding text at given time and duration to an existing video:
 
 ## Using multiple lines
