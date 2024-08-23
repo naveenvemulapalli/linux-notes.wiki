@@ -27,3 +27,8 @@ drawtext=text='this is line3.':fontcolor=white:fontsize=56:x=(w-text_w)/2:y=h-li
 ffmpeg -i output5.mp4 -vf \
 "drawtext=text='Correction: It is not used for this purpose. What I meant was that this is also true. There can be multiple issues when discussing about these all things, but it is natural to deal in a simple way.':fontcolor=white:fontsize=56:x='w-(mod(10*n\,w+tw))':y=h-line_h-10:enable='between(t,1,8)'" -c:a copy output5_new2.mp4
 ```
+## Using text to audio:
+
+```
+gtts-cli -l en -t co.in --nocheck -f in.txt -o out.mp3
+```
