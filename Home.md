@@ -32,3 +32,9 @@ ffmpeg -i output5.mp4 -vf \
 ```
 gtts-cli -l en -t co.in --nocheck -f in.txt -o out.mp3
 ```
+
+# Reduce H.264 video file size
+```
+ffmpeg -hwaccel vaapi -vaapi_device /dev/dri/renderD128 -i input.mp4 -vf 'format=nv12,hwupload' -c:v h264_vaapi -b:v 0 -maxrate 3000k -bufsize 6000k -qp 32 converted/output.mp4
+
+```
