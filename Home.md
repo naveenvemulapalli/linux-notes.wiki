@@ -37,6 +37,7 @@ gtts-cli -l en -t co.in --nocheck -f in.txt -o out.mp3
 (Using vaapi acceleration)
 ```
 ffmpeg -hwaccel vaapi -vaapi_device /dev/dri/renderD128 -i input.mp4 -vf 'format=nv12,hwupload' -c:v h264_vaapi -b:v 0 -maxrate 3000k -bufsize 6000k -qp 32 converted/output.mp4
+```
 
 # identify the audio monitors
 
@@ -48,6 +49,7 @@ pactl list sources | grep -E 'Name:|Monitor of'
 ffmpeg -f pulse -i alsa_output.pci-0000_00_1f.3.analog-stereo.monitor -ac 2 -ar 44100 -b:a 192k out.mp3
 ```
 verify loudness: (a + or - away from 0 indicates correction needed)
+
 ```
 mp3gain -o out.mp3
 ```
