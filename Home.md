@@ -38,4 +38,39 @@ gtts-cli -l en -t co.in --nocheck -f in.txt -o out.mp3
 ```
 ffmpeg -hwaccel vaapi -vaapi_device /dev/dri/renderD128 -i input.mp4 -vf 'format=nv12,hwupload' -c:v h264_vaapi -b:v 0 -maxrate 3000k -bufsize 6000k -qp 32 converted/output.mp4
 
+# identify the audio monitors
+
+```
+pactl list sources | grep -E 'Name:|Monitor of'
+```
+
+```
+ffmpeg -f pulse -i alsa_output.pci-0000_00_1f.3.analog-stereo.monitor -ac 2 -ar 44100 -b:a 192k out.mp3
+```
+verify loudness: (a + or - away from 0 indicates correction needed)
+```
+mp3gain -o out.mp3
+```
+apply loudness correction automatically:
+```
+mp3gain -r out.mp3
+```
+Note: in this case mp3gain saves the existing file with the corrected volume level.
+or use ffmpeg:
+
+```
+ffmpeg -i out.mp3 -af "loudnorm=I=-14:TP=-1.0:LRA=11" out-loudness-corrected.mp3
+```
+
+verify loudness status again:
+```
+mp3gain -o out.mp3
+```
+
+# Overwrite storage with zero file
+
+```
+dd if=/dev/zero of=zerofile bs=1M
+
+rm zerofile
 ```
