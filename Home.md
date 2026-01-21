@@ -42,6 +42,10 @@ If input is SD with interlaced content:
 ```
 ffmpeg -hwaccel vaapi -vaapi_device /dev/dri/renderD128 -i input.mpg -vf 'format=nv12,hwupload,deinterlace_vaapi=mode=motion_compensated'   -c:v h264_vaapi -b:v 1M -maxrate 2M  -c:a copy output.mkv
 ```
+If audio needs to be compatible with players (Eg. Bluray)
+```
+ffmpeg -hwaccel vaapi -vaapi_device /dev/dri/renderD128 -i input.mpg -vf 'format=nv12,hwupload,deinterlace_vaapi=mode=motion_compensated'   -c:v h264_vaapi -b:v 1M -maxrate 2M  -c:a ac3 -b:a 192k -ar 48000 -ac 2 output.mkv
+```
 
 # identify the audio monitors
 
