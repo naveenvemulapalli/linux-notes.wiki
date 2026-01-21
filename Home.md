@@ -38,6 +38,10 @@ gtts-cli -l en -t co.in --nocheck -f in.txt -o out.mp3
 ```
 ffmpeg -hwaccel vaapi -vaapi_device /dev/dri/renderD128 -i input.mp4 -vf 'format=nv12,hwupload' -c:v h264_vaapi -b:v 0 -maxrate 3000k -bufsize 6000k -qp 32 converted/output.mp4
 ```
+If input is SD with interlaced content:
+```
+ffmpeg -hwaccel vaapi -vaapi_device /dev/dri/renderD128 -i input.mpg -vf 'format=nv12,hwupload,deinterlace_vaapi=mode=motion_compensated'   -c:v h264_vaapi -b:v 1M -maxrate 2M  -c:a copy output.mkv
+```
 
 # identify the audio monitors
 
