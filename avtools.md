@@ -8,6 +8,16 @@ gpu-screen-recorder -w screen -k h264 -fm content -a "$(pactl get-default-sink).
 
 # wl-screenrec
 
+## Installation
+
+sudo dnf install libdrm-devel freeglut-devel clang ffmpeg-free-devel cargo
+
+cargo install wl-screenrec
+
+export PATH=$PATH:/home/dev/.cargo/bin
+
+## Run
+
 wl-screenrec --low-power=off --codec avc -f out.mkv
 
 
